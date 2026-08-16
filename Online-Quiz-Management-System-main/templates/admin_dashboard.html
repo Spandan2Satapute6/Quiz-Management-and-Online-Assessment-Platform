@@ -1,0 +1,37 @@
+
+{% extends "admin_navbar.html" %}
+
+{% block content %}
+    <div class="container mt-5">
+        <h2 class="text-center">Admin Dashboard</h2>
+        
+        <table class="table table-striped mt-4">
+            <thead>
+                <tr>
+                    <th scope="col">S.No</th>
+                    <th scope="col">Quiz ID</th>
+                    <th scope="col">Quiz Title</th>
+                    <th scope="col">Created By</th>
+                    <th scope="col">Start Date & Time</th>
+                    <th scope="col">End Date & Time</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for quiz in quizzes %}
+                <tr>
+                    <td>{{ loop.index }}</td>
+                    <td>{{ quiz.quiz_id }}</td>
+                    <td>{{ quiz.quiz_name }}</td>
+                    <td>Teacher ID: {{ quiz.teacher_id }}</td>
+                    <td>{{ quiz.start_date.strftime('%Y-%m-%d %H:%M') if quiz.start_date else 'N/A' }}</td>
+                    <td>{{ quiz.end_date.strftime('%Y-%m-%d %H:%M') if quiz.end_date else 'N/A' }}</td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="6" class="text-center">No quizzes available. Create teacher accounts to start creating quizzes.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+{% endblock %}
